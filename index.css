@@ -1,6 +1,7 @@
 :root {
     --navbar-color: #01512C;
     --navbar-text: #FFFFFF;
+    --color-dark-green: #07693C;
 }
 
 * {
@@ -104,3 +105,36 @@ body::-webkit-scrollbar {
 }
 
 /* MAIN LAYOUT AND HERO SECTION */
+
+/* Top-left small bright green corner triangle */
+.shape-top-left-triangle {
+    position: absolute;
+    top: 104px;
+    left: 0px;
+    width: 90px;
+    height: 90px;
+    background-color: var(--color-bright-green);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    z-index: 1;
+}
+
+/* Top-right small bright green corner triangle */
+.shape-top-right-triangle {
+    position: absolute;
+    top: 97px;
+    right: 0px;
+    width: 100px;
+    height: 90px;
+    background-color: var(--color-bright-green);
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+    z-index: 1;
+}
+
+@media (max-width: 872px) {
+    .shape-top-left-triangle {
+        top: 79px;
+    }
+    .shape-top-right-triangle {
+        top: 79px;
+    }
+}
