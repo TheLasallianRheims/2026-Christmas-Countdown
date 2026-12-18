@@ -2,6 +2,9 @@
     --navbar-color: #01512C;
     --navbar-text: #FFFFFF;
     --color-dark-green: #07693C;
+    --color-bg-mint: #E8F5E9;
+    --color-bright-green: #4CAF50;
+    --color-light-green: #058D4E70;
 }
 
 * {
@@ -12,6 +15,7 @@ html {
     scroll-behavior: smooth;
     margin: 0;
     padding: 0;
+    overflow-x: hidden;
     scrollbar-width: none;
     -ms-overflow-style: none;
 }
@@ -106,6 +110,13 @@ body::-webkit-scrollbar {
 
 /* MAIN LAYOUT AND HERO SECTION */
 
+.hero-section {
+    position: relative;
+    overflow:hidden;
+    min-height: 100vh;
+    background-color: var(--color-bg-mint);
+}
+
 /* Top-left small bright green corner triangle */
 .shape-top-left-triangle {
     position: absolute;
@@ -115,6 +126,18 @@ body::-webkit-scrollbar {
     height: 90px;
     background-color: var(--color-bright-green);
     clip-path: polygon(0 0, 100% 0, 0 100%);
+    z-index: 1;
+}
+
+/* Top-left small light green corner triangle */
+.shape-top-left-triangle-2 {
+    position: absolute;
+    top: 104px;
+    left: -125px;
+    width: 254px;
+    height: 254px;
+    background-color: var(--color-light-green);
+    clip-path: polygon(0 93%, 93% 0, 100% 0, 0 100%);
     z-index: 1;
 }
 
@@ -130,11 +153,25 @@ body::-webkit-scrollbar {
     z-index: 1;
 }
 
+
+/* Top-right small light green corner triangle */
+.shape-top-right-triangle-2 {
+    position: absolute;
+    top: 104px;
+    right: -125px;
+    width: 254px;
+    height: 254px;
+    background-color: var(--color-light-green);
+    /* Flipped horizontally so the diagonal goes from top-left to bottom-right */
+    clip-path: polygon(0 0, 7% 0, 100% 93%, 100% 100%);
+    z-index: 1;
+}
+
 @media (max-width: 872px) {
-    .shape-top-left-triangle {
-        top: 79px;
-    }
-    .shape-top-right-triangle {
+    .shape-top-left-triangle,
+    .shape-top-left-triangle-2,
+    .shape-top-right-triangle,
+    .shape-top-right-triangle-2 {
         top: 79px;
     }
 }
