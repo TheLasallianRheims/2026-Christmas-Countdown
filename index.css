@@ -167,6 +167,44 @@ body::-webkit-scrollbar {
     z-index: 1;
 }
 
+.top-left-ribbon{
+    position: absolute;
+    top: 77.35px;
+    left: -15px;
+    width: min(168.97px, 25%);
+    height: auto;
+    z-index: 2;
+}
+
+.christmas-lights{
+    position: absolute;
+    top: calc(var(--navbar-height, 104px) + -75px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(500px, 85%);
+    height: auto;
+    z-index: 2;
+}
+
+.grape-vine{
+    position: absolute;
+    top: 93.35px;
+    right: -8px;
+    width: min(199.97px, 25%);
+    height: auto;
+    z-index: 2;
+}
+
+.upper-cloth{
+    position: absolute;
+    top: 93.35px;
+    right: 80px;
+    transform: rotate(106.45 deg);
+    width: min(199.97px, 25%);
+    height: auto;
+    z-index: 2;
+}
+
 @media (max-width: 872px) {
     .shape-top-left-triangle,
     .shape-top-left-triangle-2,
