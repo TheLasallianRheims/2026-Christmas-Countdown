@@ -16,8 +16,6 @@ html {
     margin: 0;
     padding: 0;
     overflow-x: hidden;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
 }
 
 body {
@@ -25,13 +23,6 @@ body {
     font-family: 'Inter', sans-serif;
     background-color: var(--color-bg-mint);
     overflow-x: hidden;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-    display: none;
 }
 
 /* NAVBAR */
@@ -113,18 +104,18 @@ body::-webkit-scrollbar {
 .hero-section {
     position: relative;
     overflow:hidden;
-    min-height: 100vh;
+    min-height: max(100vh, calc(clamp(340px, 32vw, 500px) + min(815.5px, 40.775vw) + 80px));
     background-color: var(--color-bg-mint);
 }
 
-/* Top-left small bright green corner triangle */
+/* Top-left small dark green corner triangle */
 .shape-top-left-triangle {
     position: absolute;
     top: 104px;
     left: 0px;
     width: 90px;
     height: 90px;
-    background-color: var(--color-bright-green);
+    background-color: var(--color-dark-green);
     clip-path: polygon(0 0, 100% 0, 0 100%);
     z-index: 1;
 }
@@ -141,14 +132,14 @@ body::-webkit-scrollbar {
     z-index: 1;
 }
 
-/* Top-right small bright green corner triangle */
+/* Top-right small dark green corner triangle */
 .shape-top-right-triangle {
     position: absolute;
     top: 97px;
     right: 0px;
     width: 100px;
     height: 90px;
-    background-color: var(--color-bright-green);
+    background-color: var(--color-dark-green);
     clip-path: polygon(0 0, 100% 0, 100% 100%);
     z-index: 1;
 }
@@ -167,44 +158,6 @@ body::-webkit-scrollbar {
     z-index: 1;
 }
 
-.top-left-ribbon{
-    position: absolute;
-    top: 77.35px;
-    left: -15px;
-    width: min(168.97px, 25%);
-    height: auto;
-    z-index: 2;
-}
-
-.christmas-lights{
-    position: absolute;
-    top: calc(var(--navbar-height, 104px) + -75px);
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(500px, 85%);
-    height: auto;
-    z-index: 2;
-}
-
-.grape-vine{
-    position: absolute;
-    top: 93.35px;
-    right: -8px;
-    width: min(199.97px, 25%);
-    height: auto;
-    z-index: 2;
-}
-
-.upper-cloth{
-    position: absolute;
-    top: 93.35px;
-    right: 80px;
-    transform: rotate(106.45 deg);
-    width: min(199.97px, 25%);
-    height: auto;
-    z-index: 2;
-}
-
 @media (max-width: 872px) {
     .shape-top-left-triangle,
     .shape-top-left-triangle-2,
@@ -213,3 +166,220 @@ body::-webkit-scrollbar {
         top: 79px;
     }
 }
+
+.top-left-ribbon{
+    position: absolute;
+    top: 77.35px;
+    left: -15px;
+    width: clamp(190.97px, 25%, 256.97px);
+    height: auto;
+    z-index: 2;
+}
+
+.left-cloth{
+    position: absolute;
+    top: clamp(400px, 32vw, 500px);
+    left: clamp(-20px, -10vw, -30px);
+    transform: rotate(2.79deg);
+    width: min(350px, 35%);
+    height: auto;
+    z-index: 2; 
+}
+
+.brown-ornament{
+    position: absolute;
+    top: clamp(500px, 32vw, 600px);
+    left: clamp(10px, -15vw, 45px);
+    width: clamp(120px, 35%, 200px);
+    height: auto;
+    z-index: 3; 
+}
+
+.christmas-lights{
+    position: absolute;
+    top: clamp(20px, 10vw, 20px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(650px, 95%);
+    height: auto;
+    z-index: 5;
+}
+
+.upper-cloth{
+    position: absolute;
+    top: clamp(20.3375px, 10vw, -75.3375px);
+    right: clamp(0px, 10vw, 225px);
+    transform: rotate(-96.45deg);
+    width: min(240px, 25%);
+    height: auto;
+    z-index: 2; 
+}
+
+.hero-section-logo {
+    position: absolute;
+    top: calc(var(--navbar-height, 104px) + clamp(48px, 11vw, 120px));
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(98px, 25%);
+    height: auto;
+    z-index: 4;
+}
+
+.grape-vine{
+    position: absolute;
+    top: clamp(71.35px, 10vw, 93.35px);
+    right: -2px;
+    width: min(250px, 25%);
+    height: auto;
+    z-index: 2;
+}
+
+.green-christmas-ornament{
+    position: absolute;
+    top: clamp(102px, 12vw, 102px);
+    right: clamp(32px, 3vw, 36px);
+    transform: rotate(-5.27deg);
+    width: min(280px, 25%);
+    height: auto;
+    z-index: 3;
+}
+
+.countdown {
+    position: relative;
+    margin: 0 auto;
+    padding-top: clamp(220px, 60vw, 420px);
+    z-index: 6;
+    width: min(850px, calc(100% - 32px));
+    color: var(--color-dark-green);
+    font-family: 'Changa One', sans-serif;
+    font-weight: 400;
+    text-align: center;
+}
+
+.countdown h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    font-weight: 400;
+}
+
+.countdown-title-before {
+    font-size: clamp(38px, 10vw, 96px);
+    margin-right: 0.25em;
+    color: #CA0000;
+    font-family: 'Changa One', sans-serif;
+    font-weight: 400;
+}
+
+.countdown-title-christmas {
+    font-size: clamp(38px, 10vw, 96px);
+    color: #01512C;
+    font-family: 'Mountains of Christmas', sans-serif;
+    font-weight: 400;
+}
+
+#countdown {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-content: center;
+    align-items: center;
+    justify-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: min(640px, 100%);
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 24px;
+    background-color: #0D5901;
+    border: 2px solid #0D5901;
+    border-radius: 24px;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-santa-hat {
+    position: absolute;
+    top: -98px;
+    left: -90px;
+    transform: rotate(0deg);
+    z-index: 1;
+    width: clamp(190px, 25vw, 216.4px);
+    height: auto;
+    pointer-events: none;
+}
+
+.countdown-red-ornament{
+    position: absolute;
+    top: 72px;
+    right: -49px;
+    z-index: 1;
+    width: clamp(98px, 10vw, 118px);
+    height: auto;
+    pointer-events: none;
+}
+
+.countdown-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    padding: 0.8rem 0.5rem;
+    border-radius: 0.75rem;
+    background-color: #FFFFFF;
+    color: #0D5901;
+}
+
+.countdown-value {
+    font-size: clamp(3rem, 7.5vw, 4rem);
+    line-height: 1.1;
+}
+
+.countdown-value--accent,
+.countdown-label--accent {
+    color: #AE0606;
+}
+
+.countdown-label {
+    margin-top: 0.25rem;
+    font-size: 1rem;
+}
+
+#countdown-status {
+    margin: 1rem 0 0;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 500px) {
+    .brown-ornament {
+        width: clamp(90px, 22vw, 140px);
+    }
+
+    .countdown {
+        padding-top: clamp(270px, 60vw, 250px);
+    }
+
+    /* #countdown {
+        display: flex;
+        flex-flow: row nowrap;
+        justify-content: space-between;
+        width: 100%;
+        margin-inline: auto;
+        gap: clamp(4px, 1.5vw, 8px);
+    }
+
+    .countdown-unit {
+        min-width: 0;
+        width: auto;
+        flex: 1 1 0;
+        padding: clamp(0.25rem, 1.5vw, 0.5rem);
+    }
+
+    .countdown-value {
+        font-size: clamp(1.2rem, 7vw, 2rem);
+    }
+
+    .countdown-label {
+        font-size: clamp(0.65rem, 3vw, 0.875rem);
+    } */
+}
+

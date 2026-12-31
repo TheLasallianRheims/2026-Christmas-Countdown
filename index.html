@@ -7,6 +7,9 @@
 
   <link rel="icon" type="image/png" href="assets/logo.png">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa+One&family=Mountains+of+Christmas:wght@400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="index.css">
     <link rel="stylesheet" href="nav-bar/responsive-nav.css">
     <script src="nav-bar/nav.js" defer></script>
@@ -31,12 +34,90 @@
         <!-- Background shapes -->
         <div class="shape-top-left-triangle"></div>
         <div class="shape-top-left-triangle-2"></div>
-        <img src="assets/ribbon.png" alt="Top Left Ribbon" class="top-left-ribbon"></img>
-        <img src="assets/Christmas lights.png" alt="Christmas Lights" class="christmas-lights"></img>
-        <img src="assets/Grape Vine.png" alt="Grape Vine" class="grape-vine"></img>
-        <img src="assets/Upper Cloth.png" alt="Upper Cloth" class="upper-cloth"></img>
+        <img src="assets/Ribbon.svg" alt="Top Left Ribbon" class="top-left-ribbon"></img>
+        <img src="assets/Christmas lights.svg" alt="Christmas Lights" class="christmas-lights"></img>
+        <section class="countdown" aria-labelledby="countdown-title">
+            <div id="countdown" aria-live="polite">
+                <img src="assets/Santa Hat.svg" alt="Santa Hat" class="countdown-santa-hat">
+                <img src="assets/Red Ornament.svg" alt="Red Ornament" class="countdown-red-ornament">
+                <div class="countdown-unit">
+                    <span class="countdown-value" id="days">0</span>
+                    <span class="countdown-label countdown-label--accent">Days</span>
+                </div>
+                <div class="countdown-unit">
+                    <span class="countdown-value countdown-value--accent" id="hours">0</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-unit">
+                    <span class="countdown-value" id="minutes">0</span>
+                    <span class="countdown-label countdown-label--accent">Minutes</span>
+                </div>
+                <div class="countdown-unit">
+                    <span class="countdown-value countdown-value--accent" id="seconds">0</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>            
+            <h2 id="countdown-title"><span class="countdown-title-before">BEFORE</span> <span class="countdown-title-christmas">CHRISTMAS</span></h2>
+            <p id="countdown-status" hidden>Merry Christmas!</p>
+        </section>
+        <img src="assets/Upper Cloth.svg" alt="Upper Cloth" class="upper-cloth"></img>
+        <img src="assets/Left Cloth.svg" alt="Left Cloth" class="left-cloth"></img>
+        <img src="assets/Brown Ornament.svg" alt="Brown Ornament" class="brown-ornament"></img>
+        <img src="assets/logo.png" alt="ASJ Logo" class="hero-section-logo"></img>
+        <img src="assets/Grape Vine.svg" alt="Grape Vine" class="grape-vine"></img>
+        <img src="assets/Green Christmas Ornament.svg" alt="Green Christmas Ornament" class="green-christmas-ornament"></img>
         <div class="shape-top-right-triangle"></div>
         <div class="shape-top-right-triangle-2"></div>
     </section>
+
+    
+    <script>
+        const countdownElements = {
+            days: document.getElementById('days'),
+            hours: document.getElementById('hours'),
+            minutes: document.getElementById('minutes'),
+            seconds: document.getElementById('seconds')
+        };
+        const countdownStatus = document.getElementById('countdown-status');
+
+        function getTargetDate(now) {
+            const year = now.getFullYear();
+            const christmasThisYear = new Date(year, 11, 25, 0, 0, 0, 0);
+            const dayAfterChristmas = new Date(year, 11, 26, 0, 0, 0, 0);
+
+            if (now >= dayAfterChristmas) {
+                return new Date(year + 1, 11, 25, 0, 0, 0, 0);
+            }
+            return christmasThisYear;
+        }
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = getTargetDate(now) - now;
+
+            if (diff <= 0) {
+                Object.values(countdownElements).forEach((element) => {
+                    element.textContent = '0';
+                });
+                countdownStatus.hidden = false;
+                return;
+            }
+
+            countdownStatus.hidden = true;
+            const totalSeconds = Math.floor(diff / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            countdownElements.days.textContent = String(days);
+            countdownElements.hours.textContent = String(hours).padStart(2, '0');
+            countdownElements.minutes.textContent = String(minutes).padStart(2, '0');
+            countdownElements.seconds.textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
 </body>
 </html>
